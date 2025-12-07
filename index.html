@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Keuangan</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1>Catatan Keuangan Pribadi</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="main-content">
+        <section id="portal-section" class="section">
+            <p class="subtitle">DASHBOARD KEUANGAN</p><br>
+            <div class="summary-cards">
+                <div class="card card-green">
+                    <i class="fas fa-wallet"></i>
+                    <div class="value" id="totIncome"></div>
+                    <div class="label">Total Pendapatan</div>
+                </div>
+                <div class="card card-red">
+                    <i class="fas fa-chart-line"></i>
+                    <div class="value" id="totExpense"></div>
+                    <div class="label">Total Pengeluaran</div>
+                </div>
+                <div class="card card-orange">
+                    <i class="fas fa-university"></i>
+                    <div class="value" id="totSaldo"></div>
+                    <div class="label">Saldo Akhir</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="transaksi-process">
+            <div class="section">
+                <h2 id="form-title">Catat Transaksi Baru</h2>
+                <form id="transaksi-form">
+                    <input type="hidden" id="transaksi-id">
+                    <div>
+                        <label for="tanggal">Tanggal</label>
+                        <input type="date" id="tanggal" required>
+                    </div>
+                    <div>
+                        <label for="jenis">Jenis Transaksi</label>
+                        <select id="jenis" required>
+                            <option value="Pemasukan">Pemasukan</option>
+                            <option value="Pengeluaran">Pengeluaran</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="deskripsi">Deskripsi</label>
+                        <input type="text" id="deskripsi" required placeholder="Contoh: Gaji, Belanja Bulanan">
+                    </div>
+                    <div>
+                        <label for="jumlah">Jumlah (Rp)</label>
+                        <input type="number" id="jumlah" min="1" required placeholder="Contoh: 5000000">
+                    </div>
+                    <button type="submit" id="submit-btn"><i class="fas fa-save icon"></i> Tambah Transaksi</button>
+                </form>
+            </div>
+            <div class="riwayat-section">
+                <h2>Riwayat Transaksi</h2>
+                <div class="filter-section"><label for="filter-jenis">Filter Jenis:</label>
+                    <select id="filter-jenis" onchange="renderData()">
+                        <option value="">Semua</option>
+                        <option value="Pemasukan">Pemasukan</option>
+                        <option value="Pengeluaran">Pengeluaran</option>
+                    </select>
+                    <label for="filter-keyword">Cari Deskripsi:</label>
+                    <input type="text" id="filter-keyword" placeholder="Ketik deskripsi..." onkeyup="renderData()">
+                </div>
+            </div>
+        </section>
+        
+        <section class="transaksi-details">
+            <h2>Rincian Transaksi</h2>
+            <div class="content-row">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Jenis</th>
+                                <th>Deskripsi</th>
+                                <th>Jumlah</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaksi-table-body"></tbody>
+                    </table>
+                </div>
+                <div class="chart-container">
+                    <div class="pie-chart-area">
+                        <canvas id="transaksiChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Aplikasi Pencatatan Keuangan Pribadi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
